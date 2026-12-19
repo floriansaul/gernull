@@ -28,25 +28,25 @@ export default defineConfig({
       devOptions: {
         enabled: true,
       },
-      includeAssets: ['favicon.svg', 'pwa-192.png', 'pwa-512.png'],
+      includeAssets: ['favicon.svg', 'pwa-192.svg', 'pwa-512.svg'],
       manifest: {
-        name: 'Journal',
-        short_name: 'Journal',
-        description: 'A local-first journal',
+        name: 'Jernull',
+        short_name: 'Jernull',
+        description: 'A local-first notes app',
         theme_color: '#16171d',
         background_color: '#f6f4ef',
         display: 'standalone',
         start_url: base,
         icons: [
           {
-            src: 'pwa-192.png',
+            src: 'pwa-192.svg',
             sizes: '192x192',
-            type: 'image/png',
+            type: 'image/svg+xml',
           },
           {
-            src: 'pwa-512.png',
+            src: 'pwa-512.svg',
             sizes: '512x512',
-            type: 'image/png',
+            type: 'image/svg+xml',
           },
         ],
       },
