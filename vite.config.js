@@ -3,12 +3,14 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 // workbox-window is hoisted to root node_modules but rolldown (Vite 8) fails to
 // resolve its bare specifier from the virtual:pwa-register module because the
 // package has no `exports` map. Alias it to the self-contained built module so
 // it gets bundled (externalizing would break runtime resolution in the browser).
-const workboxWindow = path.resolve('node_modules/workbox-window/build/workbox-window.prod.mjs')
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const workboxWindow = path.resolve(__dirname, 'node_modules/workbox-window/build/workbox-window.prod.mjs')
 
 // On GitHub Pages (project sites), the app is served from /<repo>/, so the base
 // must match. GitHub Actions sets GITHUB_REPOSITORY to "owner/repo". For local
